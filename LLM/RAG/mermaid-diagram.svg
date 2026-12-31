@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1666.5375 513.9" width="1666.5375" height="513.9" style="--bg:#1F1F1F;--fg:#CCCCCC;--line:#CCCCCC;--accent:#0078D4;--muted:#CCCCCCCC;--surface:#181818;--border:#CCCCCC;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="L1" data-label="1. Pure LLM (Brain only — static knowledge)">
+  <rect x="40" y="40" width="302.178" height="266.70000000000005" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="302.178" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">1. Pure LLM (Brain only — static knowledge)</text>
+</g>
+<g class="subgraph" data-id="L2" data-label="2. RAG (Brain + Open-Book Search)">
+  <rect x="370.17799999999994" y="40" width="359.0125" height="433.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="370.17799999999994" y="40" width="359.0125" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="382.17799999999994" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">2. RAG (Brain + Open-Book Search)</text>
+</g>
+<g class="subgraph" data-id="L3" data-label="3. Autonomous Agent (Brain + Tools + Loop + Memory)">
+  <rect x="757.1904999999999" y="40" width="869.3469999999999" height="365.6" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="757.1904999999999" y="40" width="869.3469999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="769.1904999999999" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">3. Autonomous Agent (Brain + Tools + Loop + Memory)</text>
+</g>
+<polyline class="edge" data-from="U1" data-to="LLM1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="191.089,127.9 191.089,175.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LLM1" data-to="O1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="191.089,212.8 191.089,253.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="U2" data-to="RET" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="647.1624999999999,127.9 647.1624999999999,158.9 559.2059999999999,158.9 559.2059999999999,175.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DB" data-to="RET" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="471.2494999999999,141.9 471.2494999999999,158.9 559.2059999999999,158.9 559.2059999999999,175.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RET" data-to="LLM2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Top chunks + sources" points="559.2059999999999,212.8 559.2059999999999,344.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LLM2" data-to="O2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="559.2059999999999,381.3 559.2059999999999,421" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="U3" data-to="LOOP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1272.8595,127.9 1272.8595,175.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LOOP" data-to="TOOLS" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Tool Call (JSON)" points="1377.8202142857142,212.8 1377.8202142857142,217.8 1546.1259999999997,217.8 1546.1259999999997,316.70000000000005 1537.0271666666665,316.70000000000005 1537.0271666666665,344.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TOOLS" data-to="LOOP" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Result / Error" points="1463.5168333333331,344.40000000000003 1463.5168333333331,316.70000000000005 1454.4179999999997,316.70000000000005 1454.4179999999997,229.8 1335.8359285714284,229.8 1335.8359285714284,212.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LOOP" data-to="MEM" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="1167.8987857142856,212.8 1167.8987857142856,217.8 838.9959999999999,217.8 838.9959999999999,253.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="LOOP" data-to="HITL" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Risky Write?" points="1293.8516428571427,212.8 1293.8516428571427,217.8 1322.5014999999999,217.8 1322.5014999999999,316.70000000000005 1302.5751666666665,316.70000000000005 1302.5751666666665,344.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="HITL" data-to="LOOP" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Approved / Rejected" points="1243.143833333333,344.40000000000003 1243.143833333333,316.70000000000005 1223.2174999999997,316.70000000000005 1223.2174999999997,217.8 1251.8673571428571,217.8 1251.8673571428571,212.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LOOP" data-to="O3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1209.8830714285714,212.8 1209.8830714285714,229.8 1037.5095,229.8 1037.5095,253.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="RET" data-to="LLM2" data-label="Top chunks + sources">
+  <rect x="497.20599999999996" y="262.80000000000007" width="123.97600000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="559.194" y="277.95000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Top chunks + sources</text>
+</g>
+<g class="edge-label" data-from="LOOP" data-to="TOOLS" data-label="Tool Call (JSON)">
+  <rect x="1498.6259999999997" y="264.1" width="94.86999999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1546.0609999999997" y="279.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Tool Call (JSON)</text>
+</g>
+<g class="edge-label" data-from="TOOLS" data-to="LOOP" data-label="Result / Error">
+  <rect x="1413.418" y="264.1" width="81.20800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1454.022" y="279.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Result / Error</text>
+</g>
+<g class="edge-label" data-from="LOOP" data-to="HITL" data-label="Risky Write?">
+  <rect x="1283.5014999999999" y="264.1" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1322.0265" y="279.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Risky Write?</text>
+</g>
+<g class="edge-label" data-from="HITL" data-to="LOOP" data-label="Approved / Rejected">
+  <rect x="1166.2174999999997" y="264.1" width="113.28400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1222.8594999999998" y="279.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Approved / Rejected</text>
+</g>
+<g class="node" data-id="U1" data-label="User Prompt" data-shape="rectangle">
+  <rect x="133.43449999999999" y="91" width="115.30900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="191.089" y="109.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User Prompt</text>
+</g>
+<g class="node" data-id="LLM1" data-label="LLM (Tokens → Next-Token Prediction)" data-shape="rectangle">
+  <rect x="56" y="175.9" width="270.178" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="191.089" y="194.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">LLM (Tokens → Next-Token Prediction)</text>
+</g>
+<g class="node" data-id="O1" data-label="Text Answer" data-shape="rectangle">
+  <rect x="132.6935" y="253.8" width="116.79099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="191.089" y="272.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Text Answer</text>
+</g>
+<g class="node" data-id="U2" data-label="User Question" data-shape="rectangle">
+  <rect x="584.3209999999999" y="91" width="125.68299999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="647.1624999999999" y="109.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User Question</text>
+</g>
+<g class="node" data-id="RET" data-label="Hybrid Search (BM25 + pgvector) + Reranker" data-shape="rectangle">
+  <rect x="405.22149999999993" y="175.9" width="307.969" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="559.2059999999999" y="194.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hybrid Search (BM25 + pgvector) + Reranker</text>
+</g>
+<g class="node" data-id="DB" data-label="Your Docs / Code / DB" data-shape="cylinder">
+  <rect x="386.17799999999994" y="98" width="170.14299999999997" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="386.17799999999994" y1="98" x2="386.17799999999994" y2="134.9" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="556.3209999999999" y1="98" x2="556.3209999999999" y2="134.9" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="471.2494999999999" cy="134.9" rx="85.07149999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="471.2494999999999" cy="98" rx="85.07149999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="471.2494999999999" y="116.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Your Docs / Code / DB</text>
+</g>
+<g class="node" data-id="LLM2" data-label="LLM + Context Window" data-shape="rectangle">
+  <rect x="471.91149999999993" y="344.40000000000003" width="174.589" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="559.2059999999999" y="362.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">LLM + Context Window</text>
+</g>
+<g class="node" data-id="O2" data-label="Grounded Answer + Citations" data-shape="rectangle">
+  <rect x="453.38649999999996" y="421" width="211.63899999999992" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="559.2059999999999" y="439.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Grounded Answer + Citations</text>
+</g>
+<g class="node" data-id="U3" data-label="User Goal" data-shape="rectangle">
+  <rect x="1222.6149999999998" y="91" width="100.489" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1272.8594999999998" y="109.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User Goal</text>
+</g>
+<g class="node" data-id="LOOP" data-label="Agent Loop (Plan → Act → Observe → Repeat)" data-shape="rectangle">
+  <rect x="1125.9144999999999" y="175.9" width="293.89000000000004" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1272.8594999999998" y="194.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Agent Loop (Plan → Act → Observe → Repeat)</text>
+</g>
+<g class="node" data-id="TOOLS" data-label="MCP Tools (GitHub, SQL, APIs)" data-shape="rectangle">
+  <rect x="1390.0065" y="344.40000000000003" width="220.53099999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1500.272" y="362.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">MCP Tools (GitHub, SQL, APIs)</text>
+</g>
+<g class="node" data-id="MEM" data-label="Memory &amp; State" data-shape="cylinder">
+  <rect x="773.1904999999999" y="260.8" width="131.611" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="773.1904999999999" y1="260.8" x2="773.1904999999999" y2="297.70000000000005" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="904.8014999999999" y1="260.8" x2="904.8014999999999" y2="297.70000000000005" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="838.9959999999999" cy="297.70000000000005" rx="65.8055" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="838.9959999999999" cy="260.8" rx="65.8055" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="838.9959999999999" y="279.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Memory &amp; State</text>
+</g>
+<g class="node" data-id="HITL" data-label="Human Approval (HITL)" data-shape="rectangle">
+  <rect x="1183.7124999999999" y="344.40000000000003" width="178.29399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1272.8594999999998" y="362.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Human Approval (HITL)</text>
+</g>
+<g class="node" data-id="O3" data-label="Completed Action + Audit Log" data-shape="rectangle">
+  <rect x="932.8014999999999" y="253.8" width="209.41599999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1037.5095" y="272.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Completed Action + Audit Log</text>
+</g>
+</svg>
